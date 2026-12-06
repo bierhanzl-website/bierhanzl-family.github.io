@@ -4,58 +4,302 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bierhanzl Family Directory</title>
+    <title>Bierhanzl (disambiguation) — Bierhanzlpedia</title>
+    <link rel="icon" href="bierhanzlpedia.svg" type="image/svg+xml" sizes="any">
     <style>
+        :root {
+            color-scheme: light;
+            --ink: #202122;
+            --muted: #54595d;
+            --rule: #a2a9b1;
+            --panel: #f8f9fa;
+            --link: #0645ad;
+            --serif: "Linux Libertine", Georgia, "Times New Roman", serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            max-width: 850px;
-            margin: 60px auto;
-            padding: 20px;
-            font-family: Arial, sans-serif;
-            color: #202122;
+            margin: 0;
+            background: var(--panel);
+            color: var(--ink);
+            font: 0.875rem/1.6 Arial, Helvetica, sans-serif;
+        }
+
+        .page {
+            --contents-width: clamp(9rem, 15vw, 12rem);
+            --contents-gap: clamp(0.9rem, 1.6vw, 1.4rem);
+            --article-start: calc(var(--contents-width) + var(--contents-gap));
+            --article-inset: clamp(1.2rem, 2.3vw, 1.9rem);
+            --article-top: 1.55rem;
+            --title-size: 1.85rem;
+            width: min(100% - 3rem, 76rem);
+            margin-inline: auto;
+        }
+
+        .masthead {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding-block: 0.55rem 0.6rem;
+        }
+
+        .brand-icon {
+            display: block;
+            width: 3.75rem;
+            height: 3.75rem;
+        }
+
+        .wordmark {
+            display: block;
+            font: small-caps 1.6rem/1 var(--serif);
+        }
+
+        main {
+            position: relative;
+            margin-inline-start: var(--article-start);
+            border: 1px solid #c8ccd1;
+            padding: var(--article-top) var(--article-inset) 1.75rem;
             background: #fff;
-            line-height: 1.6;
+        }
+
+        h1,
+        h2 {
+            margin: 0;
+            border-bottom: 1px solid var(--rule);
+            font-family: var(--serif);
+            font-weight: normal;
+            line-height: 1.3;
         }
 
         h1 {
-            font-family: Georgia, serif;
-            font-weight: normal;
-            font-size: 36px;
-            border-bottom: 1px solid #a2a9b1;
+            font-size: var(--title-size);
+        }
+
+        h2 {
+            font-size: 1.4rem;
+        }
+
+        .article-tabs,
+        .tab-group {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .article-tabs {
+            justify-content: space-between;
+            gap: 0 1.5rem;
+            border-bottom: 1px solid #c8ccd1;
+        }
+
+        .tab-group {
+            gap: 0 1rem;
+        }
+
+        .tab {
+            margin-bottom: -1px;
+            padding: 0.38rem 0;
+            color: var(--link);
+            white-space: nowrap;
+        }
+
+        .tab-current {
+            border-bottom: 2px solid var(--ink);
+            color: var(--ink);
+        }
+
+        .byline {
+            margin: 0.35rem 0 1.05rem;
+            font-size: 0.8rem;
+        }
+
+        .lead {
+            margin-bottom: 0.6rem;
+        }
+
+        .lead p {
+            margin: 0 0 0.45rem;
+        }
+
+        .entries section + section {
+            margin-top: 1.1rem;
+        }
+
+        ul {
+            margin: 0.35rem 0 0;
+            padding-left: 1.6rem;
         }
 
         a {
-            color: #0645ad;
+            color: var(--link);
             text-decoration: none;
         }
 
-        a:hover {
+        a:visited {
+            color: #0b0080;
+        }
+
+        a:hover,
+        a:focus-visible {
             text-decoration: underline;
         }
 
-        footer {
-            margin-top: 40px;
-            border-top: 1px solid #a2a9b1;
-            font-size: 13px;
-            color: #72777d;
+        .contents {
+            position: absolute;
+            inset-block-start: var(--article-top);
+            inset-inline-end: calc(100% + var(--contents-gap) + 1px);
+            width: var(--contents-width);
+            font-size: 0.85rem;
+        }
+
+        .contents summary {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            min-block-size: calc(var(--title-size) * 1.3 + 1px);
+            border-bottom: 1px solid var(--rule);
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .contents summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .contents-action {
+            color: var(--link);
+            font-size: 0.75rem;
+        }
+
+        .contents summary:hover .contents-action {
+            text-decoration: underline;
+        }
+
+        .contents[open] .show,
+        .contents:not([open]) .hide {
+            display: none;
+        }
+
+        .contents ol {
+            margin: 0.55rem 0 0;
+            padding-left: 1.2rem;
+        }
+
+        .contents li + li {
+            margin-top: 0.25rem;
+        }
+
+        .disambiguation-note {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin: 1.65rem 0 0;
+            border-block: 1px solid #c8ccd1;
+            padding: 0.5rem 0.6rem;
+            background: var(--panel);
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        .disambiguation-note span {
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        @media (max-width: 48rem) {
+            .page {
+                --article-start: 0rem;
+                --article-inset: 1rem;
+                --article-top: 1rem;
+                --title-size: 1.65rem;
+                width: calc(100% - 1.25rem);
+            }
+
+            .tab-group {
+                gap: 0 0.75rem;
+            }
+
+            .contents {
+                position: static;
+                width: fit-content;
+                min-width: 9rem;
+                margin-bottom: 1rem;
+                border: 1px solid var(--rule);
+                padding: 0.5rem 0.75rem;
+                background: var(--panel);
+            }
+
+            .contents summary {
+                min-block-size: 0;
+                border-bottom: 0;
+            }
         }
     </style>
 </head>
 <body>
-    <h1>Bierhanzl</h1>
+    <div class="page">
+        <header class="masthead">
+            <img class="brand-icon" src="bierhanzlpedia.svg" alt="" width="60" height="60">
+            <span class="wordmark">Bierhanzlpedia</span>
+        </header>
 
-    <p>Which Bierhanzl are you looking for?</p>
+        <main>
+            <h1>Bierhanzl (disambiguation)</h1>
+            <div class="article-tabs" aria-hidden="true">
+                <div class="tab-group">
+                    <span class="tab tab-current">Article</span>
+                    <span class="tab">Talk</span>
+                </div>
+                <div class="tab-group">
+                    <span class="tab tab-current">Read</span>
+                    <span class="tab">Edit</span>
+                    <span class="tab">View history</span>
+                    <span class="tab">☆ Watch</span>
+                </div>
+            </div>
+            <p class="byline">From Bierhanzlpedia, the family encyclopedia</p>
 
-    <ul>
-        <li>
-            <a href="https://graham.bierha.nz/l">
-                Graham Bierhanzl
-            </a>
-            — Mechanical engineering and robotics.
-        </li>
-    </ul>
+            <div class="article-body">
+                <div class="lead">
+                    <p><strong>Bierhanzl</strong> is a family surname. It may also refer to:</p>
+                </div>
 
-    <footer>
-        Bierhanzl Family Directory
-    </footer>
+                <details class="contents" open>
+                    <summary>
+                        <strong>Contents</strong>
+                        <span class="contents-action hide">[hide]</span>
+                        <span class="contents-action show">[show]</span>
+                    </summary>
+                    <ol>
+                        <li><a href="#people">People</a></li>
+                        <li><a href="#websites">Websites</a></li>
+                    </ol>
+                </details>
+
+                <div class="entries">
+                    <section id="people">
+                        <h2>People</h2>
+                        <ul>
+                            <li><a href="https://graham.bierha.nz/l">Graham Bierhanzl</a>, mechanical engineer</li>
+                        </ul>
+                    </section>
+
+                    <section id="websites">
+                        <h2>Websites</h2>
+                        <ul>
+                            <li><i>Bierha.nz</i>, the domain for the Bierhanzl family directory and personal sites</li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+
+            <p class="disambiguation-note">
+                <span aria-hidden="true">↪</span>
+                <i>If a link brought you here, choose the entry you were looking for above.</i>
+            </p>
+        </main>
+    </div>
 </body>
 </html>
